@@ -234,6 +234,117 @@ input[type="text"]:focus { border-color: var(--blue); }
 .empty { text-align: center; padding: 60px 20px; }
 .empty-icon { font-size: 48px; margin-bottom: 16px; }
 .empty-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+
+  /* Sidebar → bottom tabs */
+  .sidebar {
+    width: 100%; min-width: 0; flex-direction: row;
+    padding: 0; border-right: none; border-top: 1px solid var(--border);
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: #f9f9f9f0; backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow-x: auto; justify-content: space-around;
+  }
+  .sidebar-title { display: none; }
+  .sidebar-item {
+    flex-direction: column; gap: 2px; padding: 8px 6px 12px;
+    font-size: 10px; text-align: center; min-width: 55px;
+    border-radius: 0 !important; margin: 0 !important;
+    white-space: nowrap;
+  }
+  .sidebar-item .icon { font-size: 20px; }
+
+  /* Main content above bottom bar */
+  .main { padding: 16px 12px 90px; }
+
+  /* Typography */
+  h1 { font-size: 20px; }
+  h2 { font-size: 17px; }
+  h3 { font-size: 15px; }
+
+  /* Cards */
+  .card { padding: 14px; border-radius: 12px; }
+
+  /* Grids → single column */
+  .grid-2, .home-grid { grid-template-columns: 1fr; gap: 12px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  /* Home cards */
+  .home-card { padding: 16px; }
+  .home-card .hc-icon { font-size: 24px; }
+
+  /* Buttons */
+  .btn { font-size: 14px; padding: 10px 16px; }
+  .btn.btn-orange, .btn.btn-primary, .btn.btn-success {
+    justify-content: center;
+  }
+
+  /* Segmented control - full width scroll */
+  .segmented {
+    display: flex; width: 100%; overflow-x: auto;
+  }
+  .segmented button { flex-shrink: 0; white-space: nowrap; font-size: 13px; padding: 8px 14px; }
+
+  /* Progress summary - wrap */
+  #tp-list .flex.items-center.gap-16 {
+    flex-wrap: wrap; gap: 6px; font-size: 12px;
+  }
+
+  /* Quiz options */
+  .quiz-option { padding: 12px; font-size: 14px; }
+  .quiz-option .opt-letter { width: 24px; height: 24px; font-size: 12px; }
+
+  /* Quiz true/false buttons */
+  .quiz-option .grid-2 { gap: 12px; }
+
+  /* Nav bar */
+  .nav-bar { gap: 8px; padding: 12px 0; flex-wrap: wrap; }
+  .nav-bar .btn { font-size: 13px; padding: 8px 14px; }
+
+  /* Score circle */
+  .score-circle { width: 90px; height: 90px; font-size: 28px; }
+
+  /* Stat */
+  .stat { padding: 8px; }
+  .stat-num { font-size: 22px; }
+
+  /* Feedback */
+  .feedback { padding: 12px; font-size: 14px; }
+
+  /* Exam rows */
+  .exam-rows { gap: 8px; }
+
+  /* Input */
+  input[type="text"] { font-size: 16px; padding: 10px 12px; }
+
+  /* Draft tags */
+  .tag { font-size: 12px; padding: 3px 8px; }
+
+  /* Question list items */
+  .q-list-item { padding: 10px; }
+  .q-list-item .q-text { font-size: 14px; }
+  .q-list-item .q-num { min-width: 22px; font-size: 13px; }
+
+  /* Sidebar active state fix for mobile */
+  .sidebar-item.active {
+    background: transparent !important; color: var(--blue) !important;
+  }
+
+  /* Specific adjustments */
+  .nav-bar .btn[style*="margin-left:auto"] { margin-left: 0 !important; }
+}
+
+/* Extra small */
+@media (max-width: 400px) {
+  .sidebar-item { font-size: 9px; min-width: 44px; padding: 6px 2px 10px; }
+  .sidebar-item .icon { font-size: 16px; }
+  .btn { font-size: 13px; padding: 8px 12px; }
+  h1 { font-size: 18px; }
+  .card { padding: 10px; }
+}
 </style>
 </head>
 <body>
